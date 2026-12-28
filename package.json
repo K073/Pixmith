@@ -1,7 +1,7 @@
 {
   "name": "pixmith",
   "version": "0.7.0",
-  "description": "Local MCP server that generates and edits images by driving the OpenAI Codex CLI on your ChatGPT subscription (no API key).",
+  "description": "Local MCP server that lets Claude generate and edit images through the OpenAI Codex CLI on your ChatGPT subscription (no API key). Fork of glassd/Pixmith with a one-command setup.",
   "keywords": [
     "mcp",
     "mcp-server",
@@ -14,10 +14,10 @@
   "author": "glassd (https://github.com/glassd)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/glassd/Pixmith.git"
+    "url": "git+https://github.com/K073/Pixmith.git"
   },
-  "homepage": "https://github.com/glassd/Pixmith#readme",
-  "bugs": "https://github.com/glassd/Pixmith/issues",
+  "homepage": "https://github.com/K073/Pixmith#readme",
+  "bugs": "https://github.com/K073/Pixmith/issues",
   "type": "module",
   "bin": {
     "pixmith": "src/index.js"
@@ -25,14 +25,15 @@
   "main": "src/index.js",
   "files": [
     "src/",
+    "scripts/setup.js",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
+    "setup": "node scripts/setup.js",
     "start": "node src/index.js",
     "smoke": "node scripts/smoke-test.js",
     "test": "node scripts/run-tests.js",
-    "bundle": "node scripts/build-bundle.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -51,5 +52,8 @@
     "eslint": "^10.12.0",
     "globals": "^17.13.0",
     "prettier": "3.9.9"
-  }
+  },
+  "contributors": [
+    "K073 (https://github.com/K073)"
+  ]
 }
