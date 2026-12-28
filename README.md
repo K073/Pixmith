@@ -99,8 +99,10 @@ A direct test without Claude: `npm run smoke -- "a red circle on a white backgro
 
 - **Plan limits.** Each image is a Codex agent turn and counts toward your ChatGPT plan's Codex
   usage. Pixmith refuses to run on paid credits unless told to (`PIXMITH_USE_CREDITS`).
-- **Sandbox.** Codex runs in its `workspace-write` sandbox. Setup restricts where images may be
-  saved to the image folder (`PIXMITH_ALLOWED_DIRS`); add folders there, separated by `:`.
+- **Sandbox.** Codex runs in its `read-only` sandbox: the agent can read files but cannot change
+  any, and Pixmith copies the finished image out itself (`PIXMITH_SANDBOX` changes this). Setup
+  restricts where images may be saved to the image folder (`PIXMITH_ALLOWED_DIRS`); add folders
+  there, separated by `:`.
 - **Privacy.** Prompts and reference images go to OpenAI through Codex. Pixmith makes no network
   calls of its own and does not read Codex's credentials (it only checks that the file exists).
   Prompts are also kept locally, in `history.jsonl` in Pixmith's state folder and in a `.json` file
@@ -111,6 +113,7 @@ A direct test without Claude: `npm run smoke -- "a red circle on a white backgro
 
 - Added `npm run setup` (`scripts/setup.js`) and its tests.
 - Codex is also auto-detected under nvm, fnm, Volta and `~/.npm-global`.
+- Codex runs in a read-only sandbox by default instead of `workspace-write`.
 - Removed the Claude Desktop bundle (`manifest.json`, bundle scripts), the Claude Code plugin and
   its skills, the release workflow and the artwork.
 
